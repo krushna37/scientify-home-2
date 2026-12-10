@@ -1,0 +1,29 @@
+{
+  "summary": "Frontend-only test of the 25 /products/:slug category pages (backend skipped as asked). Every slug rendered with no console or page errors. The hero title shows the right name (skincare shows 'Skin Care'). The hero image loads /assets/category-heroes/<slug>.png and the story image loads /assets/category-story/<slug>.webp, both with naturalWidth > 0. All pages show the shared features section with 5 items and 5 loaded icons. Story text is different on all 25 pages (hair-care starts 'Beautiful Hair Begins', oral-care starts 'A Healthy Smile'). The footer text matches the homepage footer exactly. No horizontal overflow at 1920, 1280, 768 or 390. The skincare hero at 1920 is full-bleed with no blank stripe on the right (image rect 0-1920 x 1084, right-edge pixels are solid). The menu toggle opens the menu panel. The CTA goes to /request-quotation. 'See More' on the Products grid (reached after hovering the flip card) goes to the matching slug, scrolled to the top. The story section sits side by side at 768 and above and stacks at 390. All requested checks passed. The main problem is the size of the hero images.",
+  "backend_issues": {"critical": [], "minor": []},
+  "frontend_issues": {
+    "ui_bugs": [],
+    "integration_issues": [],
+    "design_issues": [
+      {"screen": "Category hero (all pages): performance", "issues": ["The hero images are 3840x2162 RGBA PNGs of about 7-9MB each (168MB for the 25 files in /public/assets/category-heroes). Each page downloads about 8MB for the hero, which makes it very slow to show (LCP) and heavy on mobile. Convert them to WebP/AVIF at about 1920px (with a 3840 2x copy through srcset/sizes) and add fetchpriority='high'."]},
+      {"screen": "Category hero, long names at 1024px and wider (Hospitality Toiletries, Personal Care Gift Sets, Colour Cosmetics)", "issues": ["The one-line title runs into the product photo. For hospitality-toiletries the word 'Toiletries' sits over the razor, comb and toothbrush, so it is less readable (title right edge is 771-852px at 1280 wide). Consider a max-width so it wraps to two lines, or a subtle text backdrop."]}
+    ]
+  },
+  "test_report_links": [],
+  "action_items": [
+    "Convert the category hero PNGs (about 8MB each, 168MB total) to compressed WebP/AVIF with responsive srcset. This is the most important item.",
+    "Optional: limit the hero title width or let it wrap for long category names so it does not cover the product photo at desktop widths."
+  ],
+  "critical_code_review_comments": [
+    "The unknown-slug fallback in CategoryPage shows a bare 'Category Not Found' with no MenuHeader, footer or link back to /products. Consider adding them.",
+    "No per-category document.title or meta description is set, which is bad for SEO on 25 landing pages.",
+    "The story image (below the fold) has no loading='lazy'. The hero img has no width/height attributes (the CSS aspect-ratio reduces layout shift).",
+    "'See More' links get pointer-events only on hover or flip (pointer-events:none otherwise). This works, but on touch the user has to tap the card first. Same as the existing behaviour; noted only."
+  ],
+  "updated_files": [],
+  "success_rate": {"backend": "N/A (skipped)", "frontend": "100% of requested checks"},
+  "seed_data_creation": "None",
+  "retest_needed": false,
+  "should_main_agent_self_test": true,
+  "context_for_next_testing_agent": "Category pages are pure frontend (PRODUCT_CATEGORIES in productCategories.js, CATEGORY_STORIES in categoryStories.js). In Playwright, the Products grid See More link only takes clicks after hovering the card: card.hover(), wait about 900ms, then click [data-testid=product-card-<slug>-see-more]. Hero images take a few seconds to load because of their size; wait on img.complete."
+}

@@ -23,9 +23,10 @@ export const CategoryHero = ({ name, slug }) => (
       </div>
     </div>
     <img
-      src={`/assets/category-heroes/${slug}.png`}
+      src={`/assets/category-heroes/${slug}.webp`}
       alt={`${name} products`}
       className="so-chero-img"
+      fetchpriority="high"
       data-testid="category-hero-image"
     />
   </section>

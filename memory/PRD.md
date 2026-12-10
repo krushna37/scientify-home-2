@@ -26,3 +26,12 @@ React (CRA) frontend only. Components in `frontend/src/components/site/`: Header
 - P1: Confirm duplicated category descriptions (Grooming/Professional use Sun Care text; Baby/Collections use Colour text)
 - P1: Approach section subtitle "A Clear Process From Enquiry To Dispatch" read from the reference image; step 3 text duplicates step 2 as supplied
 - P2: SEO meta / sitemap
+
+## 2026-12-10 — 25 Category Pages (/products/:slug)
+- CategoryHero: full-bleed per-category image (/assets/category-heroes/<slug>.webp, wave baked in), Skin Care master layout; skincare/hand-care image swap fixed; skincare transparent right strip cropped; colour-cosmetics truncated PNG replaced.
+- CategoryFeatures: shared "Skincare Formulation, Quality & Innovation" section (brush stroke, 5 icon columns) on all 25 pages.
+- CategoryStory: green block + 850x560 image + category-specific paragraph (categoryStories.js, /assets/category-story/<slug>.webp).
+- SiteFooter (homepage footer) reused on all category pages.
+- Tested: iteration_1 all pass.
+## Backlog
+- Further category page sections as user supplies references.
