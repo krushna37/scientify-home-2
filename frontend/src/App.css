@@ -1053,3 +1053,34 @@ body, button, input { font-family: "Almarai", sans-serif; }
 @media (min-width: 1920px) {
   .so-cstory { --cs: 1px; }
 }
+
+/* ---------- Skincare subcategory wheel (scroll-driven, skincare page only) ---------- */
+.so-subcat-wrap { position: relative; height: 640vh; background: #111; }
+.so-subcat { --p: 0; --s: min(calc(100vw / 1920), calc(100vh / 1186)); position: sticky; top: 0; height: 100vh; overflow: hidden; color: #fff; }
+.so-subcat-bg { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.so-subcat::before { content: ""; position: absolute; inset: 0; z-index: 1; background: rgba(0, 0, 0, 0.7); }
+.so-subcat-ring { position: absolute; z-index: 2; left: 50%; top: calc(50% + 586 * var(--s)); width: 0; height: 0; }
+.so-subcat-orb {
+  --a: calc((var(--i) - var(--p)) * 45deg);
+  position: absolute; left: calc(-126 * var(--s)); top: calc(-126 * var(--s));
+  width: calc(252 * var(--s)); height: calc(252 * var(--s));
+  border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  transform: rotate(var(--a)) translateY(calc(-603 * var(--s))) rotate(calc(-1 * var(--a)));
+  will-change: transform;
+}
+.so-subcat-orb img { width: 100%; height: 100%; display: block; }
+.so-subcat-center { position: absolute; z-index: 3; left: 0; right: 0; top: calc(50% + 332 * var(--s)); display: flex; flex-direction: column; align-items: center; padding: 0 20px; }
+.so-subcat-titles { position: relative; width: 100%; height: max(32px, calc(46 * var(--s))); }
+.so-subcat-title { position: absolute; inset: 0; margin: 0; text-align: center; white-space: nowrap; font-weight: 800; font-size: max(22px, calc(36 * var(--s))); line-height: max(32px, calc(46 * var(--s))); will-change: opacity, transform; }
+.so-subcat-center .so-cta { margin-top: calc(22 * var(--s)); }
+
+@media (max-width: 767px) {
+  .so-subcat-wrap { height: 560vh; }
+  .so-subcat { --s: calc(100vw / 880); }
+  .so-subcat-ring { top: calc(50% + 420 * var(--s)); }
+  .so-subcat-center { top: calc(50% + 260 * var(--s)); }
+  .so-subcat-title { white-space: normal; font-size: 20px; line-height: 26px; }
+  .so-subcat-titles { height: 56px; }
+  .so-subcat-center .so-cta { margin-top: 14px; }
+}

@@ -4,6 +4,7 @@ import { CategoryHero } from "@/components/site/CategoryHero";
 import { CategoryFeatures } from "@/components/site/CategoryFeatures";
 import { CategoryStory } from "@/components/site/CategoryStory";
 import { SiteFooter } from "@/components/site/SiteFooter";
+import { SkincareSubcategories } from "@/components/site/SkincareSubcategories";
 
 export default function CategoryPage() {
   const { slug } = useParams();
@@ -25,6 +26,7 @@ export default function CategoryPage() {
         <CategoryHero name={cat.heroName} slug={cat.slug} />
         <CategoryFeatures />
         <CategoryStory name={cat.heroName} slug={cat.slug} />
+        {cat.slug === "skincare" && <SkincareSubcategories />}
       </main>
       <SiteFooter />
     </div>
