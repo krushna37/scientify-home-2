@@ -15,9 +15,14 @@ React (CRA) frontend only. Components in `frontend/src/components/site/`: Header
 - Partner ribbon section with continuous curved text marquee (scroll speeds it up)
 - Services cards with hover/tap reveal
 - Categories scroll-pinned section (desktop/tablet), stacked list on mobile
+- Section 5 Manufacturing Approach: rebuilt SVG Bezier route from the reference, scroll-drawn while pinned (camera pans with the draw head), steps reveal as the line reaches each icon, reverses on scroll-up, releases after step 6; mobile uses a winding route drawn by natural scroll
+- Section 6 Formulation, Quality & Packaging with 3 link buttons (same hover animation)
+- Section 7 Who We Work With: 4 stacked cards, up/down arrows, looping
+- Section 8 FAQ: 8 questions, first open, one-at-a-time accordion, plus/minus, number badge
 
 ## Backlog
 - P0: Remaining homepage sections (designs to be supplied)
 - P1: Connect nav links/CTAs to real pages
 - P1: Confirm duplicated category descriptions (Grooming/Professional use Sun Care text; Baby/Collections use Colour text)
+- P1: Approach section subtitle "A Clear Process From Enquiry To Dispatch" read from the reference image; step 3 text duplicates step 2 as supplied
 - P2: SEO meta / sitemap

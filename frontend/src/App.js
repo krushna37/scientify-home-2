@@ -5,6 +5,10 @@ import { HeroBackground } from "@/components/site/HeroBackground";
 import { PartnerSection } from "@/components/site/PartnerSection";
 import { ServicesSection } from "@/components/site/ServicesSection";
 import { CategoriesSection } from "@/components/site/CategoriesSection";
+import { ApproachSection } from "@/components/site/ApproachSection";
+import { FormulationSection } from "@/components/site/FormulationSection";
+import { ClientsSection } from "@/components/site/ClientsSection";
+import { FaqSection } from "@/components/site/FaqSection";
 
 function App() {
   return (
@@ -18,6 +22,10 @@ function App() {
         <PartnerSection />
         <ServicesSection />
         <CategoriesSection />
+        <ApproachSection />
+        <FormulationSection />
+        <ClientsSection />
+        <FaqSection />
       </main>
     </div>
   );
