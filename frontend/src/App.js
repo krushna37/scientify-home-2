@@ -1,33 +1,31 @@
+import { useEffect } from "react";
+import { BrowserRouter, Route, Routes, useLocation } from "react-router-dom";
 import "@/App.css";
-import { Header } from "@/components/site/Header";
-import { Hero } from "@/components/site/Hero";
-import { HeroBackground } from "@/components/site/HeroBackground";
-import { PartnerSection } from "@/components/site/PartnerSection";
-import { ServicesSection } from "@/components/site/ServicesSection";
-import { CategoriesSection } from "@/components/site/CategoriesSection";
-import { ApproachSection } from "@/components/site/ApproachSection";
-import { FormulationSection } from "@/components/site/FormulationSection";
-import { ClientsSection } from "@/components/site/ClientsSection";
-import { FaqSection } from "@/components/site/FaqSection";
+import HomePage from "@/pages/HomePage";
+import ProductsPage from "@/pages/ProductsPage";
+import CategoryPage from "@/pages/CategoryPage";
+import QuotationPage from "@/pages/QuotationPage";
+
+const ScrollToTop = () => {
+  const { pathname } = useLocation();
+  useEffect(() => {
+    window.scrollTo(0, 0);
+  }, [pathname]);
+  return null;
+};
 
 function App() {
   return (
-    <div className="so-page" data-testid="home-page">
-      <main>
-        <div className="so-stage">
-          <HeroBackground />
-          <Header />
-          <Hero />
-        </div>
-        <PartnerSection />
-        <ServicesSection />
-        <CategoriesSection />
-        <ApproachSection />
-        <FormulationSection />
-        <ClientsSection />
-        <FaqSection />
-      </main>
-    </div>
+    <BrowserRouter>
+      <ScrollToTop />
+      <Routes>
+        <Route path="/" element={<HomePage />} />
+        <Route path="/products" element={<ProductsPage />} />
+        <Route path="/products/:slug" element={<CategoryPage />} />
+        <Route path="/request-quotation" element={<QuotationPage />} />
+        <Route path="*" element={<HomePage />} />
+      </Routes>
+    </BrowserRouter>
   );
 }
 

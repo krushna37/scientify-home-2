@@ -1,4 +1,5 @@
 import { ArrowRight } from "lucide-react";
+import { Link } from "react-router-dom";
 import { BloomButton, BloomSurface, SwapText } from "./BloomButton";
 
 const FEATURES = [
@@ -8,12 +9,11 @@ const FEATURES = [
   { icon: "/assets/setting-01.png", label: "Quality Focus", id: "quality-focus" },
 ];
 
-export const CtaButton = ({ label, href, testId, className = "", variant = "dark" }) => (
+export const CtaButton = ({ label, href, to, testId, className = "", variant = "dark" }) => (
   <BloomButton
-    href={href}
+    {...(to ? { as: Link, to } : { href, onClick: (e) => e.preventDefault() })}
     variant={variant}
     className={`so-cta ${className}`}
-    onClick={(e) => e.preventDefault()}
     data-testid={testId}
   >
     <BloomSurface className="so-cta-icon">

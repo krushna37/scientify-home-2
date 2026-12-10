@@ -1,10 +1,11 @@
 import { useState } from "react";
+import { Link } from "react-router-dom";
 import { Menu, X } from "lucide-react";
 import { BloomButton, BloomSurface, SwapText } from "./BloomButton";
 
 export const NAV_ITEMS = [
   { label: "About Us", id: "about" },
-  { label: "Products", id: "products" },
+  { label: "Products", id: "products", to: "/products" },
   { label: "Manufacturing Facility", id: "manufacturing-facility" },
   { label: "Quality & Certifications", id: "quality-certifications" },
   { label: "Custom Formulation & R&D", id: "custom-formulation" },
@@ -24,15 +25,19 @@ const Logo = () => (
   </a>
 );
 
-const NavPill = ({ item, onClick }) => (
+export const NavPill = ({ item, onClick }) => (
   <BloomButton
-    href={`#${item.id}`}
+    {...(item.to
+      ? { as: Link, to: item.to, onClick: () => onClick?.() }
+      : {
+          href: `#${item.id}`,
+          onClick: (e) => {
+            preventNav(e);
+            onClick?.();
+          },
+        })}
     variant="mint"
     className="so-nav-pill"
-    onClick={(e) => {
-      preventNav(e);
-      onClick?.();
-    }}
     data-testid={`nav-${item.id}-btn`}
   >
     <BloomSurface>
